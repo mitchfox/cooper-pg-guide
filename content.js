@@ -1,8 +1,9 @@
 // All the wording in the guide. Edit this file to change what it says.
 // Shortcuts: **bold**, `code`, and [link text](@topic) to link to a topic on the same site.
 //
-// This guide is public. Don't add passwords, admin addresses people shouldn't have,
-// or anything about security problems.
+// This guide is public. Don't add passwords or anything about security problems.
+//
+// When a site gets its own domain, change its websiteUrl and set temporary to false.
 
 const SITES = {
   "cooper-property-group": {
@@ -10,7 +11,9 @@ const SITES = {
     blurb: "The main company website, with properties for lease, projects and jobs.",
     logo: "img/cpg-full.png",
     icon: "img/cpg-icon.png",
-    adminUrl: "", // add the address to show an "Open the admin" button
+    websiteUrl: "https://cpg-website-one.vercel.app",
+    temporary: true,
+    adminUrl: "https://cpg-client-admin-pi.vercel.app/admin",
     place: "company",
     sidebar: "Pages, Property listings, Projects, Media, Site Settings and Enquiries",
     topics: "General, leasing and so on",
@@ -20,7 +23,9 @@ const SITES = {
     blurb: "The residential home park website, with information for residents.",
     logo: "img/amberley-logo.png",
     icon: "img/amberley-icon.png",
-    adminUrl: "",
+    websiteUrl: "https://amberley-park-website.vercel.app",
+    temporary: true,
+    adminUrl: "https://amberley-park-admin.vercel.app/admin",
     place: "park",
     sidebar: "Pages, Notices, Media, Site Settings and Enquiries",
     topics: "Living at Amberley Park, Current resident or General",
@@ -30,7 +35,9 @@ const SITES = {
     blurb: "The over 50's village website, with homes for sale.",
     logo: "img/palm-logo.webp",
     icon: "img/palm-icon.png",
-    adminUrl: "",
+    websiteUrl: "https://palm-meadows-village-website.vercel.app",
+    temporary: true,
+    adminUrl: "https://palm-meadows-village-admin.vercel.app/admin",
     place: "village",
     sidebar: "Pages, Homes for sale, Notices, Media, Documents, Site Settings and Enquiries",
     topics: "Arrange a visit, Homes for sale, Current resident or General",
@@ -40,7 +47,9 @@ const SITES = {
     blurb: "The caravan park and motel website, with places to stay and events.",
     logo: "img/willowbank-logo.webp",
     icon: "img/willowbank-icon.png",
-    adminUrl: "",
+    websiteUrl: "https://willowbank-caravan-park-website.vercel.app",
+    temporary: true,
+    adminUrl: "https://willowbank-caravan-park-admin.vercel.app/admin",
     place: "park",
     sidebar: "Pages, Events, Media, Documents, Site Settings and Enquiries",
     topics: "Booking a stay, Long-term rental, Events or General",
@@ -128,7 +137,7 @@ function start(id) {
     "willowbank-caravan-park": "**Pages** to change wording, or **Events** to update an event's packages.",
   }[id];
   return h("Logging in") + steps([
-    ["Open the admin", "Go to the admin address you were given, which ends in `/admin`. Bookmark it for next time."],
+    ["Open the admin", `Go to <a href="${s.adminUrl}" target="_blank" rel="noopener">${s.adminUrl.replace("https://", "")}</a>. Bookmark it for next time.`],
     ["Enter your email and password", "Forgotten it? Ask your site administrator to reset it. After 5 wrong tries the account locks for 10 minutes."],
     ["Find the menu on the left", `It lists what you can edit: ${s.sidebar}.`],
   ])

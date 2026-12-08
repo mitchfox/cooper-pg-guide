@@ -57,8 +57,10 @@
     const prev = r.topics[i - 1];
     const overview = r.topic.id === "overview";
     const head = overview
-      ? `<div class="band"><img src="${s.logo}" alt=""><div><h1>${s.name}</h1><p>${s.blurb}</p>${
-          s.adminUrl ? `<a class="open" href="${s.adminUrl}" target="_blank" rel="noopener">Open the admin</a>` : ""}</div></div>`
+      ? `<div class="band"><img src="${s.logo}" alt=""><div><h1>${s.name}</h1><p>${s.blurb}</p><div class="links">${
+          s.adminUrl ? `<a class="open" href="${s.adminUrl}" target="_blank" rel="noopener">Open the admin</a>` : ""}${
+          s.websiteUrl ? `<a class="open alt" href="${s.websiteUrl}" target="_blank" rel="noopener">View the website</a>` : ""}</div></div></div>${
+          s.temporary ? '<p class="temp">The website is on a temporary address for now. It will change when the site gets its own domain.</p>' : ""}`
       : `<h1>${r.topic.title || r.topic.label}</h1><p class="lede">${r.topic.lede}</p>`;
     return `<div class="layout">
       <nav class="side" aria-label="${s.name} guide"><ul>${nav}</ul></nav>

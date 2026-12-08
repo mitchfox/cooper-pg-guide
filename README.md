@@ -2,7 +2,7 @@
 
 How to update the four Cooper Property Group websites. Plain HTML, CSS and JavaScript, with no build step.
 
-- `content.js` holds all the wording. To show an "Open the admin" button, add each site's `adminUrl` at the top.
+- `content.js` holds all the wording. Each site's links are at the top. The websites are on temporary Vercel addresses: when one gets its own domain, change its `websiteUrl` and set `temporary` to `false`.
 - `app.js` draws the pages and the site switcher.
 - `styles.css` holds the styling and each site's colours.
 
